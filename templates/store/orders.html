@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block content %}<h1>Your orders</h1>{% for o in orders %}<div class="cartrow"><div><b><a href="{% url 'order_detail' o.pk %}">{{ o.order_number }}</a></b><p>{{ o.created_at|date:"d M Y" }} · {{ o.get_status_display }}</p></div><b>₹{{ o.total }}</b></div>{% empty %}<p>No orders yet.</p>{% endfor %}{% endblock %}

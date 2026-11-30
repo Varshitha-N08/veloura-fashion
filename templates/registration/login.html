@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Login — Veloura{% endblock %}
+{% block content %}
+<section class="login-shell">
+  <div class="login-visual">
+    <div class="login-visual-copy">
+      <p class="eyebrow">WELCOME TO VELOURA</p>
+      <h1>Your style.<br><em>Your space.</em></h1>
+      <p>Sign in to save your favourites, follow your orders and pick up where you left off.</p>
+    </div>
+  </div>
+  <div class="login-panel">
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h2>Welcome back</h2>
+    <p class="login-subtitle">Enter your details to continue.</p>
+    <form method="post" class="login-form">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+      <label for="{{ form.username.id_for_label }}">Username</label>
+      {{ form.username }}
+      {% for error in form.username.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      <label for="{{ form.password.id_for_label }}">Password</label>
+      {{ form.password }}
+      {% for error in form.password.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn login-submit" type="submit">Sign in</button>
+    </form>
+    <p class="login-create">New to Veloura? <a href="{% url 'register' %}">Create an account</a></p>
+  </div>
+</section>
+{% endblock %}

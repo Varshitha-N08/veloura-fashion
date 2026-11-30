@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Veloura — Discover your style{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="hero-copy">
+    <p class="eyebrow">THE VELOURA EDIT · NEW SEASON</p>
+    <h1>Style that feels<br><em>like you.</em></h1>
+    <p>Discover the pieces you’ll reach for, from everyday essentials to standout finds.</p>
+    <a class="btn" href="{% url 'catalog' %}">Shop the collection</a>
+  </div>
+  <div class="hero-photo" role="img" aria-label="Fashion editorial collection"></div>
+  <div class="hero-stamp">CURATED<br>FOR YOU</div>
+</section>
+
+<section class="home-section">
+  <div class="section-heading"><div><p class="eyebrow">EXPLORE VELOURA</p><h2>Shop by category</h2></div><a href="{% url 'catalog' %}">View all products →</a></div>
+  <div class="category-grid">
+    {% for c in categories %}
+      <a class="category-card" href="{% url 'catalog' %}?category={{ c.slug }}">
+        <img src="{{ c.tile_image }}" alt="{{ c.name }}" loading="lazy">
+        <span>{{ c.name }}</span><b>Explore →</b>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+{% for c in categories %}
+  {% if c.products.all %}
+  <section class="home-section category-products">
+    <div class="section-heading"><div><p class="eyebrow">THE LATEST EDIT</p><h2>{{ c.name }}</h2></div><a href="{% url 'catalog' %}?category={{ c.slug }}">Shop {{ c.name }} →</a></div>
+    <div class="products">
+      {% for p in c.products.all|slice:":4" %}
+      <article class="product">
+        <a href="{% url 'product_detail' p.pk %}">
+          {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" loading="lazy">{% else %}<div class="placeholder">{{ p.category.name }}</div>{% endif %}
+          <small>{{ p.brand }}</small><h3>{{ p.name }}</h3><b>₹{{ p.price }}</b>
+        </a>
+      </article>
+      {% empty %}<p>New arrivals coming soon.</p>{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+{% endfor %}
+{% endblock %}
